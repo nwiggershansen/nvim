@@ -52,23 +52,13 @@ nvimtree.setup({
   },
   git = {
     enable = true,
-    ignore = false,
     timeout = 500,
   },
   filters = {
+    git_ignored = true,
+    -- Lua patterns: keep environment files visible even when Git ignores them.
+    exclude = { "[/\\]%.env$", "[/\\]%.env%.[^/\\]+$" },
     custom = { "\\.meta$", "\\.unity$", "^\\.git/*", "\\.anim$", "\\.prefab$", "\\.cs\\.uid$", "\\.gdshader\\.uid$" },
-  },
-  filesystem_watchers = {
-    enable = true,
-    debounce_delay = 50,
-    ignore_dirs = {
-      "/node_modules",
-      "/.git",
-      "/Library",
-      "/obj",
-      "/bin",
-      "/Temp",
-    },
   },
   on_attach = function(bufnr)
     nvimtreeapi.config.mappings.default_on_attach(bufnr)
@@ -76,5 +66,3 @@ nvimtree.setup({
     vim.keymap.set("n", "<C-k>", "<C-W>k", { buffer = bufnr })
   end,
 })
-
-nvimtreeapi.tree.toggle_gitignore_filter()
